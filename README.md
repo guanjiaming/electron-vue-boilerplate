@@ -4,13 +4,13 @@
 Electron客户端模板，内置了程序更新升级逻辑、关于程序、窗口管理等常见功能
 
 #### 软件架构
-Election v22.3.27(最后支持Windows7的一个版本)
-Vue3
-TS
-webpack
-sqlite3
-electron-updater
-electron-builder
+- Election v22.3.27(最后支持Windows7的一个版本)
+- Vue3
+- TS
+- webpack
+- sqlite3
+- electron-updater
+- electron-builder
 
 
 #### 安装教程
