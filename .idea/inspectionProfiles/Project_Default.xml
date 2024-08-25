@@ -1,0 +1,29 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="DuplicatedCode" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+      <Languages>
+        <language minSize="55" name="TypeScript" />
+      </Languages>
+    </inspection_tool>
+    <inspection_tool class="Eslint" enabled="true" level="WARNING" enabled_by_default="true" />
+    <inspection_tool class="VulnerableLibrariesLocal" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="isIgnoringEnabled" value="true" />
+      <option name="ignoredModules">
+        <list>
+          <option value="electron-vue3-template" />
+        </list>
+      </option>
+      <option name="ignoredPackages">
+        <list>
+          <option value="null:electron:22.3.27" />
+        </list>
+      </option>
+      <option name="ignoredReasons">
+        <list>
+          <option value="固定在分支中" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

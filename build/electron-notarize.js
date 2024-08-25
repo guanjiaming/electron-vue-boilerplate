@@ -1,8 +1,8 @@
 const path = require('path');
 // eslint-disable-next-line import/no-extraneous-dependencies
 const chalk = require('chalk');
-const { notarize } = require('electron-notarize');
-const buildConfig = require('./config/build.config.json');
+const { notarize } = require('build/electron-notarize');
+const buildConfig = require('./app.config.json');
 
 exports.default = async function notarizing(context) {
   const { electronPlatformName, appOutDir } = context;
@@ -17,7 +17,7 @@ exports.default = async function notarizing(context) {
     appBundleId: buildConfig.appId,
     appleId: '973992194@qq.com',
     appleIdPassword: 'aaa-bbb-ccc-ddd',
-    ascProvider: 'kkkkkkkkk',
+    ascProvider: 'RDLSOAAAABBBB',
   };
 
   await notarize(options);

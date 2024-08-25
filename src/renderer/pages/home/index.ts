@@ -1,8 +1,9 @@
 import { createApp } from 'vue';
-import About from './About.vue';
-
+import About from './Home.vue';
+import { ElButton } from 'element-plus';
 const app = createApp(About);
 
+app.use(ElButton);
 app.mount('#app');
 
 export default app;

@@ -1,26 +1,29 @@
 # electron-vue3-boilerplate
 
 #### 介绍
-Electron客户端模板，内置了程序更新升级逻辑、关于程序、窗口管理等常见功能
+Electron+vue3+webpack4客户端模板，内置了应用更新升级逻辑、截图、日志、窗口管理等常见功能
 
 #### 软件架构
 - Election v22.3.27(最后支持Windows7的一个版本)
 - Vue3
 - TS
-- webpack
+- webpack4
 - sqlite3
 - electron-updater
 - electron-builder
+- electron-store
 
 
 #### 安装教程
-1.  xxxx
+1.  推荐node版本18.20.x
 2.  xxxx
 3.  xxxx
 
 #### 使用说明
 
-1.  xxxx
+1.  IPC通信命名规范：
+   - window:do-some-fn
+   - 窗口的名称：事件名称
 2.  xxxx
 3.  xxxx
 

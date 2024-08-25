@@ -1,15 +1,15 @@
 const { join } = require('path');
 const isDev = process.env.NODE_ENV !== 'production';
 const resolve = (dir) => join(__dirname, dir);
-
-const startProcessBuild = require('./build/processBuild');
+const appConfig = require('./build/app.config.json');
+// const startProcessBuild = require('./build/processBuild');
 
 module.exports = {
     lintOnSave: isDev,
     pages: {
-        about: 'src/renderer/pages/about/index.ts',
+        home: 'src/renderer/pages/home/index.ts',
         update: 'src/renderer/pages/update/index.ts',
-        settings: 'src/renderer/pages/settings/index.ts',
+        loading: 'src/renderer/pages/loading/index.ts',
     },
     chainWebpack: (config) => {
         config.resolve.alias
@@ -46,8 +46,88 @@ module.exports = {
         electronBuilder: {
             nodeIntegration: false,
             mainProcessFile: 'src/main.ts',
-            externals: ['clipboard', 'bytenode', '@ibsaas/node-watch-file', 'check-disk-space', 'better-sqlite3', 'typeorm', 'simple-plist'],
+            preload: 'src/preload/preload.ts',
+            externals: ["electron-screenshots", 'clipboard', 'bytenode', 'check-disk-space', 'better-sqlite3', 'typeorm', 'simple-plist'],
             asar: true,
+            builderOptions: {
+                productName: appConfig.productName,
+                appId: appConfig.appId,
+                beforePack: './build/beforePackHook.js',
+                afterPack: './build/afterPackHook.js',
+                icon: './public/logo/logo512x512@2x.png',
+                dmg: {
+                    sign: false,
+                    contents: [
+                        {
+                            x: 410,
+                            y: 192,
+                            type: 'link',
+                            path: '/Applications',
+                        },
+                        {
+                            x: 130,
+                            y: 192,
+                            type: 'file',
+                        },
+                    ],
+                    background: './public/dmgbg@2x.png',
+                    window: {
+                        width: 538,
+                        height: 380,
+                    },
+                },
+                win: {
+                    icon: 'public/logo/electron-case.ico',
+                    target: 'nsis',
+                    extraResources: [
+                        {
+                            from: './src/static/screenshot',
+                            to: 'screenshot',
+                        },
+                    ],
+                    asarUnpack: [
+                        '*.worker.*',
+                        'node_modules/fswin', // 示例
+                    ],
+                },
+                nsis: {
+                    artifactName: 'Genius_Setup.exe',
+                    oneClick: false,
+                    perMachine: true,
+                    allowElevation: true,
+                    allowToChangeInstallationDirectory: true,
+                    createDesktopShortcut: true,
+                    createStartMenuShortcut: true,
+                },
+                afterSign: './electron-notarize.js',
+                mac: {
+                    // CSC_LINK 配置
+                    // 指定文件列别， 不发布app store 应该用不到
+                    category: 'public.app-category.businesss',
+                    hardenedRuntime: true,
+                    gatekeeperAssess: false,
+                    asarUnpack: [
+                        '*.worker.*',
+                        'plugin.*',
+                        'node_modules/bytenode',
+                    ],
+                    extendInfo: {
+                        CFBundleURLSchemes: [
+                            'genius',
+                        ],
+                    },
+                    // entitlements: './public/assets_entitlements.mac.plist',
+                    // entitlementsInherit: './public/assets_entitlements.mac.plist',
+                },
+                copyright: 'genius Co., Ltd',
+                asar: true,
+                publish: [
+                    {
+                        provider: 'generic',
+                        url: '',
+                    },
+                ],
+            },
         }
     }
 }

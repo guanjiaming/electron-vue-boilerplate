@@ -1,0 +1,66 @@
+{
+  "name": "electron-vue3-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "electron-serve": "vue-cli-service electron:serve",
+    "electron-build": "node ./build/writeConfig.mjs && vue-cli-service electron:build",
+    "postinstall": "electron-builder install-app-deps",
+    "postuninstall": "electron-builder install-app-deps",
+    "lint": "eslint --ext .vue,.js,.jsx,.ts,.tsx --quiet src"
+  },
+  "dependencies": {
+    "axios": "^1.7.4",
+    "bytenode": "^1.5.6",
+    "electron-log": "^5.1.7",
+    "electron-screenshots": "^0.5.27",
+    "electron-store": "8",
+    "element-plus": "^2.8.0",
+    "mitt": "^3.0.1",
+    "vue": "^3.2.13",
+    "winston": "^3.14.2",
+    "winston-daily-rotate-file": "^5.0.0"
+  },
+  "devDependencies": {
+    "@electron/notarize": "^2.4.0",
+    "@types/electron-devtools-installer": "^2.2.0",
+    "@typescript-eslint/eslint-plugin": "^5.4.0",
+    "@typescript-eslint/parser": "^5.4.0",
+    "@vue/cli-plugin-eslint": "~5.0.0",
+    "@vue/cli-plugin-typescript": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "@vue/eslint-config-typescript": "^9.1.0",
+    "chalk": "^5.3.0",
+    "electron": "22.3.27",
+    "electron-builder": "^23.6.0",
+    "electron-devtools-installer": "^3.2.0",
+    "eslint": "^7.32.0",
+    "eslint-config-prettier": "^8.3.0",
+    "eslint-import-resolver-typescript": "^3.6.1",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-prettier": "^4.0.0",
+    "eslint-plugin-vue": "^8.0.3",
+    "prettier": "^2.4.1",
+    "sass": "^1.77.8",
+    "sass-loader": "^16.0.1",
+    "ts-loader": "^4.0.1",
+    "typescript": "^5.5.4",
+    "vue-cli-plugin-electron-builder": "~2.1.1",
+    "webpack": "^4.47.0"
+  },
+  "overrides": {
+    "vue-cli-plugin-electron-builder": {
+      "electron-builder": "^23.6.0"
+    }
+  },
+  "lint-staged": {
+    "src/**/*.{vue,js,jsx,tsx,ts,json}": [
+      "eslint --fix"
+    ]
+  },
+  "resolutions": {
+    "@achrinza/node-ipc": "9.2.9"
+  }
+}

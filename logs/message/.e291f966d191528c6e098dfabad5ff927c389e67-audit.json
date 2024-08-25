@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": false,
+        "amount": 7
+    },
+    "auditLog": "/Users/guanjiaming/Documents/project-github/electron-vue3-template/logs/message/.e291f966d191528c6e098dfabad5ff927c389e67-audit.json",
+    "files": [
+        {
+            "date": 1724568632325,
+            "name": "/Users/guanjiaming/Documents/project-github/electron-vue3-template/logs/message/message_2024-08-25.log",
+            "hash": "51e4f3c89181737308734f235b19eee18be85ff36dc7899de4a4cba80db59a19"
+        }
+    ],
+    "hashType": "sha256"
+}
