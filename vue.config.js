@@ -10,6 +10,7 @@ module.exports = {
         home: 'src/renderer/pages/home/index.ts',
         update: 'src/renderer/pages/update/index.ts',
         loading: 'src/renderer/pages/loading/index.ts',
+        screenshot: 'src/renderer/pages/screenshot/index.ts',
     },
     chainWebpack: (config) => {
         config.resolve.alias

@@ -43,22 +43,22 @@ app.on('before-quit', async (event) => {
     try {
         mainLogger.info('before-quit');
         // 退出确认框
-        const {
-            response,
-        } = await dialog.showMessageBox({
-            type: 'warning',
-            buttons: ['确定', '取消'],
-            title: '提示',
-            message: "确定要退出程序吗？",
-            cancelId: 1,
-            defaultId: 0,
-        });
-        if (response === 0) {
-            mainLogger.info('确认退出');
-            app.exit();
-        } else {
-            event.preventDefault();
-        }
+        // const {
+        //     response,
+        // } = await dialog.showMessageBox({
+        //     type: 'warning',
+        //     buttons: ['确定', '取消'],
+        //     title: '提示',
+        //     message: "确定要退出程序吗？",
+        //     cancelId: 1,
+        //     defaultId: 0,
+        // });
+        // if (response === 0) {
+        //     mainLogger.info('确认退出');
+        //     app.exit();
+        // } else {
+        //     event.preventDefault();
+        // }
     } catch (e) {
         mainLogger.error('before-quit异常：', e);
     }
