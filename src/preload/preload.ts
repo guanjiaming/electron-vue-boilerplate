@@ -1,5 +1,5 @@
 import { ipcRenderer, contextBridge, Dialog, IpcRenderer } from 'electron';
-
+import * as utils from './utils';
 /**
  * Wrapper of ipc renderer.
  *
@@ -67,6 +67,7 @@ const _ipcRenderer: IpcRenderer = {
 
 const api = {
   ipcRenderer: _ipcRenderer,
+  utils,
   dialog: {
     showCertificateTrustDialog(...options: any[]) {
       return ipcRenderer.invoke('dialog:showCertificateTrustDialog', ...options);

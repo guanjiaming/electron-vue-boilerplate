@@ -4,11 +4,7 @@ import type { Logger } from 'winston';
 import 'winston-daily-rotate-file';
 
 import path from 'path';
-import store from "@/main/store";
 
-function getUserId() {
-  return store.get('userId');
-}
 
 interface LoggerOptions {
   name: string;
@@ -72,7 +68,7 @@ function createLoggerInstance(options:LoggerOptions) {
         timestamp: times,
         message,
         label: labelName,
-      }) => [times, level.toUpperCase(), `[${labelName}]`, `userId-${getUserId()}`, message].join('-')),
+      }) => [times, level.toUpperCase(), `[${labelName}]`, message].join('-')),
     ),
     transports: transportList,
   });
@@ -82,20 +78,4 @@ function createLoggerInstance(options:LoggerOptions) {
 
 export const mainLogger = createLoggerInstance({
   name: 'main',
-});
-
-export const messageLogger = createLoggerInstance({
-  name: 'message',
-});
-
-export const dbLogger = createLoggerInstance({
-  name: 'database',
-});
-
-export const updateLogger = createLoggerInstance({
-  name: 'update',
-});
-
-export const requestLogger = createLoggerInstance({
-  name: 'request',
 });

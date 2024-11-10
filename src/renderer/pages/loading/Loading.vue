@@ -1,5 +1,5 @@
 <template>
-  <span>加载中</span>
+  <span>加载中...</span>
 </template>
 <script>
 </script>
