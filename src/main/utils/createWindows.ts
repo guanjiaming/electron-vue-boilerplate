@@ -1,4 +1,4 @@
-import {BrowserWindow, BrowserWindowConstructorOptions} from "electron";
+import {BrowserWindow, BrowserWindowConstructorOptions, shell} from "electron";
 import {join} from "path"
 import {mainLogger} from "@/main/logger";
 import {addBrowserViewForWindowName} from "@/main/loading/loading";
@@ -106,6 +106,11 @@ export function createWindow(options: CreateWindowsOptions): Window {
     window.loadURL(url);
 
     mainLogger.info('创建窗口: %s', opts.name);
+
+    window.webContents.setWindowOpenHandler(({ url: openUrl }) => {
+        shell.openExternal(openUrl);
+        return { action: 'deny' }
+    })
 
     return window;
 }

@@ -47,6 +47,7 @@ module.exports = {
         electronBuilder: {
             nodeIntegration: false,
             mainProcessFile: 'src/main.ts',
+            mainProcessWatch: ['src/main', 'src/database'],
             preload: 'src/preload/preload.ts',
             externals: ["electron-screenshots", 'clipboard', 'bytenode', 'check-disk-space', 'better-sqlite3', 'typeorm', 'simple-plist'],
             asar: true,
