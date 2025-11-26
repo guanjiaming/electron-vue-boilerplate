@@ -54,8 +54,8 @@ module.exports = {
             builderOptions: {
                 productName: appConfig.productName,
                 appId: appConfig.appId,
-                beforePack: './build/beforePackHook.js',
-                afterPack: './build/afterPackHook.js',
+                // beforePack: './build/beforePackHook.js',
+                // afterPack: './build/afterPackHook.js',
                 icon: './public/logo/logo512x512@2x.png',
                 dmg: {
                     sign: false,
