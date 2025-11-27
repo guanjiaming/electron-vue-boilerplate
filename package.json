@@ -5,8 +5,8 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "electron-serve": "vue-cli-service electron:serve",
-    "electron-build": "node ./build/writeConfig.mjs && vue-cli-service electron:build",
+    "start": "vue-cli-service electron:serve",
+    "package": "node ./build/writeConfig.mjs && vue-cli-service electron:build",
     "postinstall": "electron-builder install-app-deps",
     "postuninstall": "electron-builder install-app-deps",
     "lint": "eslint --ext .vue,.js,.jsx,.ts,.tsx --quiet src"
@@ -16,6 +16,7 @@
     "bytenode": "^1.5.6",
     "electron-log": "^5.1.7",
     "electron-store": "8",
+    "electron-updater": "^6.6.2",
     "element-plus": "^2.8.0",
     "mitt": "^3.0.1",
     "vue": "^3.2.13",

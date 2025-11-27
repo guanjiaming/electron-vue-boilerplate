@@ -8,6 +8,7 @@
   <br>
   <el-button @click="checkUpdate">检查更新</el-button>
   <el-button @click="screenshot">截图测试</el-button>
+  <el-button @click="notify">调用系统通知</el-button>
 
   <h2>gird布局</h2>
   <h3>动态展示列，根据窗口宽度自动调整列数</h3>
@@ -41,6 +42,10 @@ function checkUpdate() {
 function screenshot() {
   window.electron.ipcRenderer.send("screenshot");
 }
+
+function notify() {
+  window.electron.ipcRenderer.send("notify");
+}
 </script>
 <style scoped lang="scss">
 .section {
@@ -66,7 +71,7 @@ function screenshot() {
   grid-template:
       "header header" 60px
       "aside main" 1fr
-      "footer footer" 60px / minmax(300px, 200px) 5fr;
+      "footer footer" 60px / 260px 5fr;
   grid-gap: 10px;
 
   .header {

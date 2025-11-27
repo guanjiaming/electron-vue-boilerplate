@@ -13,14 +13,19 @@ Electron+vue3+webpack4客户端模板，内置了应用更新升级逻辑、截�
 - electron-builder
 - electron-store
 
-
 #### 安装教程
-1.  推荐node版本18或20
+1.  推荐node版本18或20, 推荐yarn作为包管理工具
 2.  将代码pull到本地
 3.  修改自己的打包配置等文件
 
-#### 使用说明
 
+#### 安装依赖与启动
+```bash
+yarn 
+yarn start
+```
+
+#### 使用说明
 1. IPC通信命名规范：
    - window:do-some-fn
    - 窗口的名称：事件名称
@@ -30,6 +35,7 @@ Electron+vue3+webpack4客户端模板，内置了应用更新升级逻辑、截�
 4. logger下面是日志的分类。
 5. screenshots 截图的主进程功能存放在这里。
 6. store 本地数据仓库，可以存放一些设置相关的数据，如果要存大量数据，可使用数据库存储。
+7. vue.config.js 中配置了一些页面，如home、update、loading、screenshot等。
 #### 参与贡献
 
 1.  Fork 本仓库
