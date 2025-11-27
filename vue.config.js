@@ -1,4 +1,4 @@
-const { join } = require('path');
+const {join} = require('path');
 const isDev = process.env.NODE_ENV !== 'production';
 const resolve = (dir) => join(__dirname, dir);
 const appConfig = require('./build/app.config.json');
