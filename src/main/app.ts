@@ -11,6 +11,13 @@ protocol.registerSchemesAsPrivileged([
 ]);
 
 
+// 25以上版本需要用下面的写法代替 ‘createProtocol('app');’
+// export function createProtocolHandler() {
+//     protocol.handle('app', () => {
+//         return net.fetch('file:///path/to/my/file');
+//     });
+// }
+
 export function setSingleInstanceLock() {
     const gotTheLock = app.requestSingleInstanceLock();
     mainLogger.info('gotTheLock, %j', gotTheLock);
@@ -41,7 +48,7 @@ export function initWindow() {
 }
 
 export function beforeAppReadyRun() {
-
+    // todo
 }
 
 /**
@@ -49,14 +56,15 @@ export function beforeAppReadyRun() {
  */
 export function firstPriorityRun() {
     createProtocol('app');
+    setDefaultProtocolClient();
     initWindow();
 }
 
 export function secondPriorityRun() {
-    // 检测程序更新
+    //如： 检测程序更新
     // 初始化应用菜单栏
     // 初始化托盘
-    setDefaultProtocolClient();
+
 }
 
 export function latestPriorityRun() {
