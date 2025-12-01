@@ -6,7 +6,7 @@
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
     "start": "vue-cli-service electron:serve",
-    "package": "node ./build/writeConfig.mjs && vue-cli-service electron:build",
+    "package": "node ./build/config.mjs && vue-cli-service electron:build",
     "postinstall": "electron-builder install-app-deps",
     "postuninstall": "electron-builder install-app-deps",
     "lint": "eslint --ext .vue,.js,.jsx,.ts,.tsx --quiet src"
