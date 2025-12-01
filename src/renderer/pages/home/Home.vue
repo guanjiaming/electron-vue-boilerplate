@@ -36,11 +36,11 @@
 <script lang="ts" setup>
 
 function checkUpdate() {
-  window.electron.ipcRenderer.send("check-update");
+  window.electron.ipcRenderer.send("home:check-update");
 }
 
 function screenshot() {
-  window.electron.ipcRenderer.send("screenshot");
+  window.electron.ipcRenderer.send("home:screenshot");
 }
 
 function notify() {

@@ -1,6 +1,6 @@
 import {app, BrowserWindow, dialog} from "electron";
-import './main/store';
 import './main/ipc';
+import {mainLogger} from "@/main/logger";
 import {
     beforeAppReadyRun,
     firstPriorityRun,
@@ -8,7 +8,6 @@ import {
     secondPriorityRun,
     setSingleInstanceLock
 } from "@/main/app";
-import {mainLogger} from "@/main/logger";
 import openUrlHandler from "@/main/wakeup";
 
 setSingleInstanceLock();
@@ -57,6 +56,7 @@ app.on('before-quit', async (event) => {
             mainLogger.info('确认退出');
             app.exit();
         } else {
+            mainLogger.info('取消退出');
             event.preventDefault();
         }
     } catch (e) {
