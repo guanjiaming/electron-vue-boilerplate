@@ -11,7 +11,7 @@ const packageData = JSON.parse(fs.readFileSync(packagePath, 'utf-8'))
 
 inquirer.prompt([
     {
-        type: 'list',
+        type: 'rawlist',
         name: 'env',
         message: '请选择环境',
         choices: Object.keys(envConfig)

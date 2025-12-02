@@ -15,7 +15,7 @@ exports.default = async function notarizing(context) {
   const options = {
     appPath,
     appBundleId: buildConfig.appId,
-    appleId: '973992194@qq.com',
+    appleId: '123456789@qq.com',
     appleIdPassword: 'aaa-bbb-ccc-ddd',
     ascProvider: 'RDLSOAAAABBBB',
   };

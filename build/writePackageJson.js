@@ -3,7 +3,7 @@ module.exports = function () {
   const fs = require('fs');
 
   const packagePath = path.join(__dirname, '../dist_electron/bundled/package.json');
-  const configPath = path.join(__dirname, '../config.json');
+  const configPath = path.join(__dirname, './app.config.json');
 
   const packageData = JSON.parse(fs.readFileSync(packagePath, 'utf-8'));
 

@@ -72,7 +72,7 @@ module.exports = {
                             type: 'file',
                         },
                     ],
-                    background: './public/dmgbg@2x.png',
+                    // background: './public/dmgbg@2x.png',
                     window: {
                         width: 538,
                         height: 380,
@@ -101,17 +101,18 @@ module.exports = {
                     createDesktopShortcut: true,
                     createStartMenuShortcut: true,
                 },
-                afterSign: './build/electron-notarize.js',
+                // afterSign: './build/electron-notarize.js',
                 mac: {
                     // CSC_LINK 配置
                     // 指定文件列别， 不发布app store 应该用不到
+                    identity: null,
                     category: 'public.app-category.businesss',
                     hardenedRuntime: true,
                     gatekeeperAssess: false,
                     asarUnpack: [
                         '*.worker.*',
-                        'plugin.*',
-                        'node_modules/bytenode',
+                        'plugin.*'
+                        // 'node_modules/bytenode'
                     ],
                     extendInfo: {
                         CFBundleURLSchemes: [
