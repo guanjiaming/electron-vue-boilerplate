@@ -41,8 +41,6 @@ html, body {
 
 #app {
   width: 100%;
-  //height: 100%;
-  //overflow: hidden;
   background: #fff;
   border-radius: 15px;
   text-align: center;

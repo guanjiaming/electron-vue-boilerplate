@@ -38,6 +38,15 @@ app.on('open-url', async (event, url) => {
 });
 
 /**
+ * Mac平台，当所有窗口都关闭时，不退出应用程序
+ */
+app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') {
+        app.quit();
+    }
+});
+
+/**
  * 退出前的处理
  */
 app.on('before-quit', async (event) => {
@@ -55,7 +64,9 @@ app.on('before-quit', async (event) => {
         if (response === 0) {
             mainLogger.info('确认退出');
             app.exit();
-        } else {
+            return;
+        }
+        if (response === 1) {
             mainLogger.info('取消退出');
             event.preventDefault();
         }
