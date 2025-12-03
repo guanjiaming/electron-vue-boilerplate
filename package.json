@@ -2,6 +2,8 @@
   "name": "electron-vue3-app",
   "version": "1.0.0",
   "private": true,
+  "author": "Genius",
+  "description": "electron+vue3+vite+elementPlus",
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",

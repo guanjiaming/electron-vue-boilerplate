@@ -3,8 +3,8 @@
        v-show="buttonsPosition.isShow"
        :style="{left: buttonsPosition.x + 'px', top: buttonsPosition.y+'px'}"
   >
-    <button @click="cancelHandle">取消</button>
-    <button @click="finishHandle">完成</button>
+    <el-button @click="cancelHandle" :icon="CloseBold" />
+    <el-button @click="finishHandle"  :icon="Select" />
   </div>
   <canvas id="sourceCanvas" ref="sourceCanvasRef"></canvas>
   <canvas id="targetCanvas" ref="targetCanvasRef"></canvas>
@@ -12,6 +12,8 @@
 
 <script lang="ts" setup>
 import {onMounted, reactive, ref} from 'vue'
+import {Select, CloseBold } from '@element-plus/icons-vue'
+import {ElMessage} from "element-plus";
 
 const sourceCanvasRef = ref();
 const targetCanvasRef = ref();
@@ -155,15 +157,14 @@ function finishHandle() {
     console.log(blob);
     blob.arrayBuffer().then((bufferData: ArrayBuffer) => {
       window.electron.utils.copyImageFromArrayBuffer(bufferData);
+      ElMessage.success("截图复制成功！")
     });
   })
-  return;
   window.electron.ipcRenderer.send("screenshots:exit", {
     position: screenshotInfo,
     imageData: screenshotCutInfo || ""
   });
 }
-
 </script>
 
 <style lang="scss">

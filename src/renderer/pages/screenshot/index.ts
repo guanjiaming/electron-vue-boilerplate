@@ -1,10 +1,10 @@
 import { createApp } from 'vue';
 import { ElButton } from 'element-plus';
+import "element-plus/dist/index.css";
 
+import Screenshot from './Screenshot.vue';
 
-import Update from './Screenshot.vue';
-
-const app = createApp(Update);
+const app = createApp(Screenshot);
 
 app.use(ElButton);
 

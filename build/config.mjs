@@ -1,11 +1,25 @@
 import fs from 'fs';
 import inquirer from 'inquirer'
+import {platform} from "process";
+
+let envConfigPath = new URL('./env.config.json', import.meta.url).pathname;
+
+
+if(platform == "win32") {
+	envConfigPath = envConfigPath.substring(1)
+}
+
+console.log(envConfigPath);
 
 const envConfig = JSON.parse(
-    fs.readFileSync(new URL('./env.config.json', import.meta.url).pathname, 'utf-8')
+    fs.readFileSync(envConfigPath, 'utf-8')
 )
 
-const packagePath = new URL('../package.json', import.meta.url).pathname
+let packagePath = new URL('../package.json', import.meta.url).pathname;
+
+if(platform == "win32") {
+	packagePath = packagePath.substring(1)
+}
 
 const packageData = JSON.parse(fs.readFileSync(packagePath, 'utf-8'))
 
