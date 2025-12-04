@@ -12,6 +12,16 @@ module.exports = {
         loading: 'src/renderer/pages/loading/index.ts',
         screenshot: 'src/renderer/pages/screenshot/index.ts',
     },
+    configureWebpack: (config) => {
+        const plugins = [];
+        return {
+            plugins,
+            devtool: isDev ? 'eval-source-map' : 'source-map',
+            externals: {
+                'better-sqlite3': 'commonjs better-sqlite3',
+            },
+        };
+    },
     chainWebpack: (config) => {
         config.resolve.alias
             .set('@', resolve('./src'))
@@ -49,7 +59,7 @@ module.exports = {
             mainProcessFile: 'src/main.ts',
             mainProcessWatch: ['src/main', 'src/database'],
             preload: 'src/preload/preload.ts',
-            externals: ["electron-screenshots", 'clipboard', 'better-sqlite3',],
+            externals: ["electron-screenshots", 'clipboard', 'better-sqlite3', 'bytenode', 'typeorm'],
             asar: true,
             builderOptions: {
                 productName: appConfig.productName,

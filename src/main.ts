@@ -1,5 +1,7 @@
 import {app, BrowserWindow, dialog} from "electron";
+
 import './main/ipc';
+import './database/index';
 import {mainLogger} from "@/main/logger";
 import {
     beforeAppReadyRun,

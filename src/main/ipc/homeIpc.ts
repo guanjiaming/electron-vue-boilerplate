@@ -4,6 +4,7 @@ import {screenshotHandle} from "@/main/screenshots";
 import {showNotification} from "@/main/notification";
 import {mainLogger} from "@/main/logger";
 import {exitScreenshot} from "@/main/screenshots/core";
+import {insertDataText} from "@/database/service/cat";
 
 ipcMain.on('home:check-update', () => {
     createAboutWindow();
@@ -25,4 +26,9 @@ ipcMain.on("screenshots:exit", (event, args) => {
         // todo
     }
     exitScreenshot();
+});
+
+ipcMain.on("home:database-insert", (event, args) => {
+    mainLogger.info("插入数据, %o", args);
+    insertDataText();
 });

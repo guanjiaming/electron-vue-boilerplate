@@ -9,6 +9,7 @@
   <el-button @click="checkUpdate">检查更新</el-button>
   <el-button @click="screenshot">截图测试</el-button>
   <el-button @click="notify">调用系统通知</el-button>
+  <el-button @click="databaseInsert">插入数据测试</el-button>
 
   <h2>gird布局</h2>
   <h3>动态展示列，根据窗口宽度自动调整列数</h3>
@@ -45,6 +46,10 @@ function screenshot() {
 
 function notify() {
   window.electron.ipcRenderer.send("home:notify");
+}
+
+function databaseInsert() {
+  window.electron.ipcRenderer.send("home:database-insert");
 }
 </script>
 <style scoped lang="scss">

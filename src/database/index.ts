@@ -8,7 +8,7 @@ let _db: any;
 
 function getDatabasePath() {
     const database = "genius-test.db"
-    return app.getPath('userData') + '/database/' + database;
+    return process.cwd() + '/database/' + database;
 }
 
 function createDatabase() {

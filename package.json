@@ -14,6 +14,9 @@
     "lint": "eslint --ext .vue,.js,.jsx,.ts,.tsx --quiet src"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@types/better-sqlite3": "^7.6.13",
+    "ansis": "^4.2.0",
     "axios": "1.8.2",
     "better-sqlite3": "^12.5.0",
     "bytenode": "^1.5.6",

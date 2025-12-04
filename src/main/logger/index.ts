@@ -76,6 +76,10 @@ export const mainLogger = createLoggerInstance({
     name: 'main',
 });
 
+export const dbLogger = createLoggerInstance({
+    name: 'db',
+});
+
 export const rendererLogger = createLoggerInstance({
     name: 'renderer',
 });

@@ -1,13 +1,21 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {Entity, PrimaryGeneratedColumn, Column, CreateDateColumn} from 'typeorm';
 
-@Entity('cat')
+@Entity('tb_cat')
 export default class Cat {
-    @PrimaryGeneratedColumn({type: "int"})
-    id: number;
+    @PrimaryGeneratedColumn({
+        type: 'int'
+    })
+    id!: number;
 
     @Column()
-    userId: string;
+    userId!: string;
 
     @Column()
-    name: string;
+    name!: string;
+
+    @CreateDateColumn({
+        type: 'datetime',
+        default: () => 'datetime(\'now\',\'localtime\')',
+    })
+    createTime?: Date;
 }
