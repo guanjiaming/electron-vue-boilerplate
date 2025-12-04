@@ -79,12 +79,13 @@ module.exports = {
                     },
                 },
                 win: {
-                    icon: 'public/logo/electron-case.ico',
+                    icon: './public/logo/logo512x512@2x.png',
                     target: 'nsis',
                     extraResources: [
                         {
-                            from: './src/static/screenshot',
-                            to: 'screenshot',
+                            // from:
+	                        // './src/static/screenshot',
+                            // to: 'screenshot',
                         },
                     ],
                     asarUnpack: [
@@ -93,6 +94,7 @@ module.exports = {
                     ],
                 },
                 nsis: {
+	                  // identity: null,
                     artifactName: 'Genius_Setup.exe',
                     oneClick: false,
                     perMachine: true,
@@ -100,6 +102,7 @@ module.exports = {
                     allowToChangeInstallationDirectory: true,
                     createDesktopShortcut: true,
                     createStartMenuShortcut: true,
+	                  installerIcon: "./public/logo/logo512x512@2x.png"
                 },
                 // afterSign: './build/electron-notarize.js',
                 mac: {

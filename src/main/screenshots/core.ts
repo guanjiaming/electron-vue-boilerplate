@@ -16,23 +16,13 @@ import {platform} from "process";
 
 const winMap = new Map();
 
-ipcMain.on("screenshots:exit", (event, args) => {
-    mainLogger.info("9999, %o", args);
-    if (args === "0") {
-        mainLogger.info("Screenshots exit 0");
-    } else {
-        // todo
-    }
-    exitScreenshot();
-});
-
 /**
  * 检查是否有截图权限
  */
 function checkPreferences() {
     const status = systemPreferences.getMediaAccessStatus("screen");
     // not-determined， granted， denied， restricted 或 unknown
-    mainLogger.info(status);
+    mainLogger.info("截图权限检查： %o", status);
     // status === "granted";
     if (status !== "granted") {
 
@@ -76,8 +66,13 @@ function getSources() {
             height: allDisplays[0].size.height * 2,
         }
     }).then((sources) => {
-            console.log(sources);
-            for (const source of sources) {
+            console.log("sources:", sources);
+            for (let i = 0; i < sources.length; i++) {
+                const source = sources[i];
+                // let displayId = source.display_id;
+                if (source.display_id == "") {
+                    source.display_id = String(allDisplays[i].id);
+                }
                 const savePath = join(app.getPath('desktop'), `/${source.display_id}.jpg`);
                 fs.writeFileSync(savePath, source.thumbnail.toJPEG(100));
                 displaysInfo[source.display_id] = {
@@ -87,7 +82,6 @@ function getSources() {
                     picture: savePath
                 }
             }
-
             // 注册监听事件
             ipcMain.handle("screenshots:get-sources", () => {
                 return displaysInfo;
@@ -108,7 +102,7 @@ function getSources() {
 /**
  * 退出截图的操作
  */
-function exitScreenshot() {
+export function exitScreenshot() {
     winMap.forEach(win => {
         console.log("退出截图", win);
         win.close();
