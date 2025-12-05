@@ -5,6 +5,7 @@ import { app } from 'electron';
 import { createProtocol } from 'vue-cli-plugin-electron-builder/lib';
 import {mainLogger} from "@/main/logger";
 import createHomeWindow from "@/main/windows/home";
+import createMenu from "@/main/menu/menu";
 
 protocol.registerSchemesAsPrivileged([
     { scheme: 'app', privileges: { secure: true, standard: true } },
@@ -57,6 +58,7 @@ export function beforeAppReadyRun() {
 export function firstPriorityRun() {
     createProtocol('app');
     setDefaultProtocolClient();
+    createMenu();
     initWindow();
 }
 
