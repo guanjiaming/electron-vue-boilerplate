@@ -61,10 +61,12 @@ export default function createMenu() {
                 },
                 {
                     label: '打开控制台',
-                    // accelerator: 'Alt+Command+I',
-                    // click: (_menuItem: MenuItem, browserWindow: BrowserWindow | undefined) => {
-                    //     if (browserWindow && browserWindow.toggleDevTools) browserWindow.toggleDevTools();
-                    // }
+                    accelerator: 'Alt+Command+I',
+                    click: (_menuItem, browserWindow) => {
+                        if (browserWindow && browserWindow.webContents.toggleDevTools) {
+                            browserWindow.webContents.toggleDevTools();
+                        }
+                    }
                 },
                 {
                     label: '打开appData文件夹',
