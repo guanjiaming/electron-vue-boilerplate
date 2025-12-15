@@ -59,12 +59,12 @@ module.exports = {
             mainProcessFile: 'src/main.ts',
             mainProcessWatch: ['src/main', 'src/database'],
             preload: 'src/preload/preload.ts',
-            externals: ["electron-screenshots", 'clipboard', 'better-sqlite3', 'bytenode', 'typeorm'],
+            externals: ['clipboard', 'better-sqlite3', 'bytenode', 'typeorm'],
             asar: true,
             builderOptions: {
                 productName: appConfig.productName,
                 appId: appConfig.appId,
-                beforePack: './build/beforePack.js',
+                // beforePack: './build/beforePack.js',
                 // afterPack: './build/afterPackHook.js',
                 icon: './public/logo/logo512x512@2x.png',
                 dmg: {
@@ -99,7 +99,7 @@ module.exports = {
                         },
                     ],
                     asarUnpack: [
-                        '*.worker.*',
+                        '*.worker.*', // worker 线程
                         'node_modules/fswin', // 示例
                     ],
                 },
@@ -112,14 +112,14 @@ module.exports = {
                     allowToChangeInstallationDirectory: true,
                     createDesktopShortcut: true,
                     createStartMenuShortcut: true,
-	                  installerIcon: "./public/logo/logo512x512@2x.png"
+                    installerIcon: "./public/logo/logo512x512@2x.png"
                 },
                 // afterSign: './build/electron-notarize.js',
                 mac: {
                     // CSC_LINK 配置
                     // 指定文件列别， 不发布app store 应该用不到
                     identity: null,
-                    category: 'public.app-category.businesss',
+                    category: 'public.app-category.productivity',
                     hardenedRuntime: true,
                     gatekeeperAssess: false,
                     asarUnpack: [
@@ -132,8 +132,6 @@ module.exports = {
                             'genius',
                         ],
                     },
-                    // entitlements: './public/assets_entitlements.mac.plist',
-                    // entitlementsInherit: './public/assets_entitlements.mac.plist',
                 },
                 copyright: 'genius Co., Ltd',
                 asar: true,

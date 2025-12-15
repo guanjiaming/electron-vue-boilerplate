@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "author": "Genius",
+  "main": "background.js",
   "description": "electron+vue3+vite+elementPlus",
   "scripts": {
     "serve": "vue-cli-service serve",
