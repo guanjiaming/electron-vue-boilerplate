@@ -26,7 +26,6 @@
     "electron-updater": "^6.6.2",
     "element-plus": "^2.8.0",
     "fix-path": "^5.0.0",
-    "mitt": "^3.0.1",
     "typeorm": "^0.3.28",
     "v8-compile-cache": "^2.4.0",
     "vue": "^3.2.13",
