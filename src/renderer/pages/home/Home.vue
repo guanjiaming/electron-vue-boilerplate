@@ -1,5 +1,5 @@
 <template>
-  <h1>💖 Hello Electron、Vue、Vite、ElementPlus!</h1>
+  <h1>💖 Hello Electron、Vue、webpack、ElementPlus!</h1>
   <h3>Welcome to your Electron application.</h3>
   <a href="https://gitee.com/uncleming0221/electron-vue3-boilerplate" target=_blank>Gitee项目地址</a>
   &nbsp;
