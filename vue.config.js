@@ -90,7 +90,7 @@ module.exports = {
                 },
                 win: {
                     icon: './public/logo/logo512x512@2x.png',
-                    target: 'nsis',
+                    target: ['nisi','zip'],
                     extraResources: {
                         from: './app.config.json',
                         to: './app.config.json',
