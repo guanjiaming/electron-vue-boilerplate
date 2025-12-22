@@ -9,7 +9,6 @@ const resolve = (dir) => path.join(__dirname, dir);
 const commonConfig = new Config();
 
 commonConfig.externals({
-  'check-disk-space': 'require("check-disk-space")',
   bytenode: 'require("bytenode")',
   electron: 'require("electron")',
   'electron-store': 'require("electron-store")',

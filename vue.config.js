@@ -40,25 +40,25 @@ module.exports = {
 
         config.module.rule('js').exclude.add(/\.worker\.js$/);
 
-        config.merge({
-            plugin: {
-                define: {
-                    args: [
-                        {
-                            BASE_URL: JSON.stringify(`./`),
-                        },
-                    ],
-                },
-            }
-        })
+        // config.merge({
+        //     plugin: {
+        //         define: {
+        //             args: [
+        //                 {
+        //                     BASE_URL: JSON.stringify(`http://api.genius.com/api`),
+        //                 },
+        //             ],
+        //         },
+        //     }
+        // })
 
     },
     pluginOptions: {
         electronBuilder: {
             nodeIntegration: false,
             mainProcessFile: 'src/main.ts',
-            mainProcessWatch: ['src/main', 'src/database'],
             preload: 'src/preload/preload.ts',
+            mainProcessWatch: ['src/main', 'src/database'],
             externals: ['clipboard', 'better-sqlite3', 'bytenode', 'typeorm'],
             asar: true,
             builderOptions: {
@@ -91,17 +91,14 @@ module.exports = {
                 win: {
                     icon: './public/logo/logo512x512@2x.png',
                     target: 'nsis',
-                    extraResources: [
-                        {
-                            // from:
-	                        // './src/static/screenshot',
-                            // to: 'screenshot',
-                        },
-                    ],
-                    asarUnpack: [
-                        '*.worker.*', // worker 线程
-                        'node_modules/fswin', // 示例
-                    ],
+                    extraResources: {
+                        from: './app.config.json',
+                        to: './app.config.json',
+                    },
+                    // asarUnpack: [
+                    //     '*.worker.*', // worker 线程
+                    //     'node_modules/fswin', // 示例
+                    // ],
                 },
                 nsis: {
 	                  // identity: null,

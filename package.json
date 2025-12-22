@@ -25,8 +25,10 @@
     "electron-store": "8",
     "electron-updater": "^6.6.2",
     "element-plus": "^2.8.0",
+    "fix-path": "^5.0.0",
     "mitt": "^3.0.1",
     "typeorm": "^0.3.28",
+    "v8-compile-cache": "^2.4.0",
     "vue": "^3.2.13",
     "winston": "^3.14.2",
     "winston-daily-rotate-file": "^5.0.0"
@@ -57,7 +59,7 @@
     "ts-loader": "^4.0.1",
     "typescript": "^5.5.4",
     "vue-cli-plugin-electron-builder": "~2.1.1",
-    "webpack": "5.94.0"
+    "webpack": "4.47.0"
   },
   "overrides": {
     "vue-cli-plugin-electron-builder": {
@@ -72,6 +74,5 @@
   "resolutions": {
     "@achrinza/node-ipc": "9.2.9"
   },
-  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610",
-  "migrations": "0.0.1"
+  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
 }
