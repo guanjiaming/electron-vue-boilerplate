@@ -89,7 +89,7 @@ module.exports = {
                     },
                 },
                 win: {
-                    icon: './public/logo/logo512x512@2x.png',
+                    icon: './public/logo/logo.ico',
                     target: ['nsis','zip'],
                     extraResources: {
                         from: './app.config.json',
@@ -109,7 +109,7 @@ module.exports = {
                     allowToChangeInstallationDirectory: true,
                     createDesktopShortcut: true,
                     createStartMenuShortcut: true,
-                    installerIcon: "./public/logo/logo512x512@2x.png"
+                    installerIcon: "./public/logo/logo.ico"
                 },
                 // afterSign: './build/electron-notarize.js',
                 mac: {
